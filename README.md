@@ -16,3 +16,5 @@ Prioridade atual em 28/12/2026 — preparar RPMs próprios a partir de fontes of
 4. Para sincronização Windows → Samba, preparar arquivos fora da árvore publicada, revalidar versões, preservar histórico e bloquear publicação em caso de divergência, origem vazia, exclusão em massa ou falha de VPN. Monitorar pelo Zabbix.
 
 Nenhuma credencial, cópia de SYSVOL ou dado real do domínio deve entrar neste repositório.
+
+[Estado atual e roteiro para retomar os testes de RPM](PROJECT-STATE.md)

@@ -1,0 +1,35 @@
+name: RPM experimental Rocky 10
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: rockylinux/rockylinux:10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar ambiente descartável
+        run: |
+          set -eu
+          dnf -y install rpm-build dnf-plugins-core gnupg2 diffutils gzip tar findutils shadow-utils
+          dnf -y --enablerepo=crb builddep packaging/sambahub.spec
+          useradd -m builder
+          cp -r packaging /home/builder/
+      - name: Verificar fontes e compilar sem privilégios
+        run: |
+          set -eu
+          su - builder -c 'bash packaging/source.sh && rpmbuild -ba packaging/sambahub.spec'
+          mkdir out
+          cp /home/builder/rpmbuild/RPMS/x86_64/sambahub-ad-dc-[0-9]*.rpm out/
+          cp /home/builder/rpmbuild/SRPMS/*.rpm out/
+          rpm -qpR out/*.x86_64.rpm > out/requires.txt
+          cd out && sha256sum *.rpm > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rocky10-laboratorio
+          path: out/
+          retention-days: 7
