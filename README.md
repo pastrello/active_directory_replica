@@ -18,3 +18,5 @@ Prioridade atual em 28/12/2026 — preparar RPMs próprios a partir de fontes of
 Nenhuma credencial, cópia de SYSVOL ou dado real do domínio deve entrar neste repositório.
 
 [Estado atual e roteiro para retomar os testes de RPM](PROJECT-STATE.md)
+
+[Guia de laboratório — ingresso no AD do Azure, SysvolSync e retirada do DC](docs/ingresso-ad-azure.md)
